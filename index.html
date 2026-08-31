@@ -190,6 +190,11 @@ a { color: inherit; text-decoration: none; }
   transition: var(--transition);
   border: none;
   font-family: inherit;
+  line-height: 1;
+}
+.btn svg {
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 .btn-primary {
   background: var(--gradient);
@@ -314,7 +319,6 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
   position: relative;
   z-index: 1;
 }
@@ -365,6 +369,14 @@ section {
   color: var(--accent);
   transition: gap 0.3s;
 }
+.project-link svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition: transform 0.3s;
+}
+.project-link:hover svg {
+  transform: translateX(4px);
+}
 .project-link:hover { gap: 0.8rem; }
 
 /* ===== SKILLS MARQUEE ===== */
@@ -399,7 +411,8 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 /* ===== ABOUT ===== */
@@ -424,7 +437,6 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 6rem;
   position: relative;
   overflow: hidden;
 }
@@ -489,10 +501,9 @@ section {
   box-shadow: 0 10px 40px rgba(0,0,0,0.3);
 }
 .testimonial-card .stars {
-  color: #f5a623;
-  font-size: 0.9rem;
+  display: flex;
+  gap: 3px;
   margin-bottom: 1rem;
-  letter-spacing: 2px;
 }
 .testimonial-card blockquote {
   font-size: 0.9rem;
@@ -668,8 +679,8 @@ section {
   <h1>I craft <span class="gradient-text">digital<br>experiences</span> that matter.</h1>
   <p class="hero-sub">Full-stack developer & designer building high-performance applications with pixel-perfect interfaces and buttery-smooth interactions.</p>
   <div class="hero-cta">
-    <a href="#work" class="btn btn-primary magnetic">View Projects <span>→</span></a>
-    <a href="#contact" class="btn btn-outline magnetic">Get in Touch</a>
+    <a href="#work" class="btn btn-primary magnetic">View Projects <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="#contact" class="btn btn-outline magnetic">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
   <div class="hero-scroll">
     <span>scroll</span>
@@ -680,27 +691,27 @@ section {
 <!-- Skills Marquee -->
 <div class="marquee-section">
   <div class="marquee-track">
-    <div class="marquee-item"><span class="icon">⚛️</span> React</div>
-    <div class="marquee-item"><span class="icon">🟢</span> Node.js</div>
-    <div class="marquee-item"><span class="icon">🔷</span> TypeScript</div>
-    <div class="marquee-item"><span class="icon">🐍</span> Python</div>
-    <div class="marquee-item"><span class="icon">🎨</span> Figma</div>
-    <div class="marquee-item"><span class="icon">☁️</span> AWS</div>
-    <div class="marquee-item"><span class="icon">🐳</span> Docker</div>
-    <div class="marquee-item"><span class="icon">🗄️</span> PostgreSQL</div>
-    <div class="marquee-item"><span class="icon">🔥</span> Next.js</div>
-    <div class="marquee-item"><span class="icon">📱</span> React Native</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="none" stroke="#61DAFB" stroke-width="1.5" opacity="0.3"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="3" fill="#61DAFB"/></svg></span> React</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#339933" opacity="0.15"/><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#339933" stroke-width="1.5"/><text x="20" y="24" text-anchor="middle" fill="#339933" font-size="12" font-weight="bold" font-family="Inter,sans-serif">N</text></svg></span> Node.js</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="4" fill="#3178C6" opacity="0.12"/><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#3178C6" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" fill="#3178C6" font-size="14" font-weight="700" font-family="Inter,sans-serif">TS</text></svg></span> TypeScript</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M10,30 Q10,15 20,10 Q30,5 30,15 Q30,22 22,25 L28,32" fill="none" stroke="#3776AB" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="15" r="3" fill="#FFD43B"/><circle cx="14" cy="28" r="2" fill="#3776AB"/></svg></span> Python</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="14" cy="14" r="7" fill="#F24E1E" opacity="0.8"/><circle cx="26" cy="14" r="7" fill="#FF7262" opacity="0.8"/><circle cx="14" cy="26" r="7" fill="#A259FF" opacity="0.8"/><circle cx="26" cy="26" r="7" fill="#0ACF83" opacity="0.8"/></svg></span> Figma</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M12,28 Q8,28 8,24 L8,18 Q8,10 16,10 L18,10 Q18,6 22,6 L26,6 Q30,6 30,10 L32,10 Q38,10 38,18 L38,22 Q38,28 32,28 Z" fill="none" stroke="#FF9900" stroke-width="1.5"/><path d="M10,30 L30,30 Q32,30 32,28 L32,26 Q32,24 30,24 L10,24 Q8,24 8,26 L8,28 Q8,30 10,30 Z" fill="#FF9900" opacity="0.3"/><text x="20" y="21" text-anchor="middle" fill="#FF9900" font-size="9" font-weight="700" font-family="Inter,sans-serif">AWS</text></svg></span> AWS</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,26 L8,22 Q8,14 16,12 L17,12 Q18,8 22,8 L24,8 Q28,8 28,12 L29,12 Q36,12 36,18 L36,22 Q36,26 30,26 Z" fill="none" stroke="#2496ED" stroke-width="1.5"/><rect x="14" y="28" width="3" height="4" rx="1" fill="#2496ED"/><rect x="19" y="28" width="3" height="5" rx="1" fill="#2496ED"/><rect x="24" y="28" width="3" height="3" rx="1" fill="#2496ED"/></svg></span> Docker</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="22" rx="12" ry="10" fill="none" stroke="#4169E1" stroke-width="1.5"/><circle cx="16" cy="19" r="2" fill="#4169E1"/><circle cx="24" cy="19" r="2" fill="#4169E1"/><path d="M14,26 Q20,30 26,26" fill="none" stroke="#4169E1" stroke-width="1.2"/><path d="M20,12 L20,8 M16,13 L13,9 M24,13 L27,9" stroke="#4169E1" stroke-width="1.2" stroke-linecap="round"/></svg></span> PostgreSQL</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="8" y="4" width="24" height="32" rx="4" fill="none" stroke="#61DAFB" stroke-width="1.5"/><circle cx="20" cy="32" r="2" fill="#61DAFB" opacity="0.5"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(60 20 17)"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(120 20 17)"/><circle cx="20" cy="17" r="2" fill="#61DAFB"/></svg></span> React Native</div>
     <!-- Duplicate for seamless loop -->
-    <div class="marquee-item"><span class="icon">⚛️</span> React</div>
-    <div class="marquee-item"><span class="icon">🟢</span> Node.js</div>
-    <div class="marquee-item"><span class="icon">🔷</span> TypeScript</div>
-    <div class="marquee-item"><span class="icon">🐍</span> Python</div>
-    <div class="marquee-item"><span class="icon">🎨</span> Figma</div>
-    <div class="marquee-item"><span class="icon">☁️</span> AWS</div>
-    <div class="marquee-item"><span class="icon">🐳</span> Docker</div>
-    <div class="marquee-item"><span class="icon">🗄️</span> PostgreSQL</div>
-    <div class="marquee-item"><span class="icon">🔥</span> Next.js</div>
-    <div class="marquee-item"><span class="icon">📱</span> React Native</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="none" stroke="#61DAFB" stroke-width="1.5" opacity="0.3"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="3" fill="#61DAFB"/></svg></span> React</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#339933" opacity="0.15"/><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#339933" stroke-width="1.5"/><text x="20" y="24" text-anchor="middle" fill="#339933" font-size="12" font-weight="bold" font-family="Inter,sans-serif">N</text></svg></span> Node.js</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="4" fill="#3178C6" opacity="0.12"/><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#3178C6" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" fill="#3178C6" font-size="14" font-weight="700" font-family="Inter,sans-serif">TS</text></svg></span> TypeScript</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M10,30 Q10,15 20,10 Q30,5 30,15 Q30,22 22,25 L28,32" fill="none" stroke="#3776AB" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="15" r="3" fill="#FFD43B"/><circle cx="14" cy="28" r="2" fill="#3776AB"/></svg></span> Python</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="14" cy="14" r="7" fill="#F24E1E" opacity="0.8"/><circle cx="26" cy="14" r="7" fill="#FF7262" opacity="0.8"/><circle cx="14" cy="26" r="7" fill="#A259FF" opacity="0.8"/><circle cx="26" cy="26" r="7" fill="#0ACF83" opacity="0.8"/></svg></span> Figma</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M12,28 Q8,28 8,24 L8,18 Q8,10 16,10 L18,10 Q18,6 22,6 L26,6 Q30,6 30,10 L32,10 Q38,10 38,18 L38,22 Q38,28 32,28 Z" fill="none" stroke="#FF9900" stroke-width="1.5"/><path d="M10,30 L30,30 Q32,30 32,28 L32,26 Q32,24 30,24 L10,24 Q8,24 8,26 L8,28 Q8,30 10,30 Z" fill="#FF9900" opacity="0.3"/><text x="20" y="21" text-anchor="middle" fill="#FF9900" font-size="9" font-weight="700" font-family="Inter,sans-serif">AWS</text></svg></span> AWS</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,26 L8,22 Q8,14 16,12 L17,12 Q18,8 22,8 L24,8 Q28,8 28,12 L29,12 Q36,12 36,18 L36,22 Q36,26 30,26 Z" fill="none" stroke="#2496ED" stroke-width="1.5"/><rect x="14" y="28" width="3" height="4" rx="1" fill="#2496ED"/><rect x="19" y="28" width="3" height="5" rx="1" fill="#2496ED"/><rect x="24" y="28" width="3" height="3" rx="1" fill="#2496ED"/></svg></span> Docker</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="22" rx="12" ry="10" fill="none" stroke="#4169E1" stroke-width="1.5"/><circle cx="16" cy="19" r="2" fill="#4169E1"/><circle cx="24" cy="19" r="2" fill="#4169E1"/><path d="M14,26 Q20,30 26,26" fill="none" stroke="#4169E1" stroke-width="1.2"/><path d="M20,12 L20,8 M16,13 L13,9 M24,13 L27,9" stroke="#4169E1" stroke-width="1.2" stroke-linecap="round"/></svg></span> PostgreSQL</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
+    <div class="marquee-item"><span class="icon"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="8" y="4" width="24" height="32" rx="4" fill="none" stroke="#61DAFB" stroke-width="1.5"/><circle cx="20" cy="32" r="2" fill="#61DAFB" opacity="0.5"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(60 20 17)"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(120 20 17)"/><circle cx="20" cy="17" r="2" fill="#61DAFB"/></svg></span> React Native</div>
   </div>
 </div>
 
@@ -714,50 +725,50 @@ section {
   <div class="projects-grid">
     <div class="project-card reveal">
       <div class="project-img" style="background: linear-gradient(135deg, #1a1a3e, #2d1b69);">
-        <div class="placeholder-art">🚀</div>
+        <div class="placeholder-art"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="40" cy="30" r="1.5" fill="#6c63ff" opacity="0.6"/><circle cx="80" cy="20" r="1" fill="#6c63ff" opacity="0.4"/><circle cx="150" cy="40" r="1.5" fill="#6c63ff" opacity="0.5"/><circle cx="120" cy="55" r="1" fill="#a78bfa" opacity="0.4"/><circle cx="170" cy="25" r="1" fill="#818cf8" opacity="0.3"/><circle cx="55" cy="60" r="1" fill="#a78bfa" opacity="0.3"/><circle cx="100" cy="35" r="1.5" fill="#c4b5fd" opacity="0.5"/><circle cx="160" cy="65" r="1" fill="#6c63ff" opacity="0.4"/><path d="M100,30 L95,80 L88,85 L100,120 L112,85 L105,80 Z" fill="none" stroke="#6c63ff" stroke-width="1.5"/><circle cx="100" cy="70" r="8" fill="none" stroke="#a78bfa" stroke-width="1"/><circle cx="100" cy="70" r="3" fill="#6c63ff"/><path d="M75,110 L88,85" stroke="#6c63ff" stroke-width="1" opacity="0.5"/><path d="M125,110 L112,85" stroke="#6c63ff" stroke-width="1" opacity="0.5"/><ellipse cx="100" cy="130" rx="20" ry="5" fill="#6c63ff" opacity="0.1"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
         <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span></div>
         <h3>Nebula Dashboard</h3>
         <p>Real-time analytics platform with live data visualization, team collaboration, and AI-powered insights.</p>
-        <a href="#" class="project-link">View Project <span>→</span></a>
+        <a href="#" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
     <div class="project-card reveal">
       <div class="project-img" style="background: linear-gradient(135deg, #0d2b1a, #1a4a2e);">
-        <div class="placeholder-art">🌿</div>
+        <div class="placeholder-art"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="80" r="50" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.2"/><circle cx="100" cy="80" r="35" fill="none" stroke="#00d4aa" stroke-width="0.8" opacity="0.15"/><path d="M100,30 Q130,50 120,80 Q115,95 100,100 Q85,95 80,80 Q70,50 100,30 Z" fill="none" stroke="#00d4aa" stroke-width="1.5"/><path d="M100,50 Q100,30 100,30" fill="none" stroke="#00d4aa" stroke-width="1"/><path d="M100,60 L80,75" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.6"/><path d="M100,70 L120,80" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.6"/><path d="M100,80 L85,90" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.4"/><circle cx="60" cy="50" r="1" fill="#00d4aa" opacity="0.4"/><circle cx="140" cy="45" r="1.5" fill="#34d399" opacity="0.5"/><circle cx="50" cy="90" r="1" fill="#34d399" opacity="0.3"/><circle cx="150" cy="100" r="1" fill="#00d4aa" opacity="0.3"/><path d="M70,120 Q100,110 130,120" fill="none" stroke="#00d4aa" stroke-width="0.8" opacity="0.3"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
         <div class="project-tags"><span>React Native</span><span>Firebase</span></div>
         <h3>EcoTrack</h3>
         <p>Mobile app helping users reduce their carbon footprint through daily challenges and community leaderboards.</p>
-        <a href="#" class="project-link">View Project <span>→</span></a>
+        <a href="#" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
     <div class="project-card reveal">
       <div class="project-img" style="background: linear-gradient(135deg, #2a1a0d, #4a2e1a);">
-        <div class="placeholder-art">🎵</div>
+        <div class="placeholder-art"><svg viewBox="0 0 200 160" width="200" height="160"><path d="M40,100 L40,45 L120,35 L120,90" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="40" cy="100" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="120" cy="90" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/><path d="M52,45 Q80,55 120,35" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="55" cy="40" r="2" fill="#fbbf24" opacity="0.5"/><circle cx="70" cy="30" r="1.5" fill="#fbbf24" opacity="0.4"/><circle cx="85" cy="25" r="1" fill="#fbbf24" opacity="0.3"/><path d="M140,50 Q150,40 160,50 Q170,60 160,70" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.4"/><path d="M150,70 Q155,65 160,70 Q165,75 160,80" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/><line x1="45" y1="120" x2="45" y2="130" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="55" y1="120" x2="55" y2="135" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="65" y1="120" x2="65" y2="125" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="75" y1="120" x2="75" y2="140" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="85" y1="120" x2="85" y2="128" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="95" y1="120" x2="95" y2="132" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="105" y1="120" x2="105" y2="122" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="115" y1="120" x2="115" y2="138" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
         <div class="project-tags"><span>Vue 3</span><span>Web Audio API</span></div>
         <h3>SoundScape</h3>
         <p>Collaborative music creation tool with real-time mixing, effects processing, and browser-based DAW.</p>
-        <a href="#" class="project-link">View Project <span>→</span></a>
+        <a href="#" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
     <div class="project-card reveal">
       <div class="project-img" style="background: linear-gradient(135deg, #1a0d2a, #2e1a4a);">
-        <div class="placeholder-art">🤖</div>
+        <div class="placeholder-art"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="70" y="45" width="60" height="50" rx="12" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="88" cy="68" r="6" fill="none" stroke="#a78bfa" stroke-width="1.5"/><circle cx="88" cy="68" r="2.5" fill="#a78bfa"/><circle cx="112" cy="68" r="6" fill="none" stroke="#a78bfa" stroke-width="1.5"/><circle cx="112" cy="68" r="2.5" fill="#a78bfa"/><path d="M90,82 Q100,88 110,82" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="45" x2="100" y2="32" stroke="#a78bfa" stroke-width="2"/><circle cx="100" cy="30" r="3" fill="#6c63ff"/><line x1="60" y1="70" x2="70" y2="70" stroke="#a78bfa" stroke-width="2"/><line x1="130" y1="70" x2="140" y2="70" stroke="#a78bfa" stroke-width="2"/><rect x="82" y="95" width="36" height="25" rx="5" fill="none" stroke="#a78bfa" stroke-width="1.5"/><line x1="90" y1="103" x2="110" y2="103" stroke="#a78bfa" stroke-width="1" opacity="0.5"/><line x1="90" y1="108" x2="105" y2="108" stroke="#a78bfa" stroke-width="1" opacity="0.5"/><line x1="90" y1="113" x2="108" y2="113" stroke="#a78bfa" stroke-width="1" opacity="0.3"/><circle cx="55" cy="55" r="1" fill="#818cf8" opacity="0.4"/><circle cx="145" cy="45" r="1.5" fill="#a78bfa" opacity="0.3"/><circle cx="50" cy="100" r="1" fill="#6c63ff" opacity="0.3"/><circle cx="150" cy="95" r="1" fill="#818cf8" opacity="0.3"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
         <div class="project-tags"><span>Python</span><span>GPT-4</span><span>FastAPI</span></div>
         <h3>ChatForge</h3>
         <p>AI-powered customer support platform with custom training, sentiment analysis, and multi-language support.</p>
-        <a href="#" class="project-link">View Project <span>→</span></a>
+        <a href="#" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
   </div>
@@ -767,7 +778,7 @@ section {
 <section id="about">
   <div class="about-grid">
     <div class="about-visual reveal">
-      <div class="about-avatar">👨‍💻</div>
+      <div class="about-avatar"><svg viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#00d4aa"/></linearGradient></defs><circle cx="100" cy="72" r="30" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><path d="M55,160 Q55,115 100,105 Q145,115 145,160" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><circle cx="90" cy="68" r="3" fill="#6c63ff"/><circle cx="110" cy="68" r="3" fill="#6c63ff"/><path d="M90,80 Q100,87 110,80" fill="none" stroke="#6c63ff" stroke-width="1.5" stroke-linecap="round"/><rect x="72" y="58" width="56" height="4" rx="2" fill="none" stroke="url(#avatarGrad)" stroke-width="1.5"/><circle cx="45" cy="60" r="1.5" fill="#00d4aa" opacity="0.5"/><circle cx="155" cy="55" r="2" fill="#6c63ff" opacity="0.4"/><circle cx="40" cy="130" r="1" fill="#6c63ff" opacity="0.3"/><circle cx="160" cy="140" r="1.5" fill="#00d4aa" opacity="0.3"/></svg></div>
     </div>
     <div class="about-content reveal">
       <p class="section-label">About Me</p>
@@ -800,7 +811,7 @@ section {
   </div>
   <div class="testimonials-track reveal">
     <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
+      <div class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg></div>
       <blockquote>"Exceptional attention to detail and a rare ability to translate complex requirements into elegant solutions. A true craftsman."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar">SK</div>
@@ -811,7 +822,7 @@ section {
       </div>
     </div>
     <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
+      <div class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg></div>
       <blockquote>"Delivered ahead of schedule with performance metrics that exceeded our targets. The dashboard they built handles 10k concurrent users effortlessly."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar">MR</div>
@@ -822,7 +833,7 @@ section {
       </div>
     </div>
     <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
+      <div class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg></div>
       <blockquote>"The best developer experience I've had. Communication was seamless, code quality was pristine, and the UI looks absolutely stunning."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar">LW</div>
@@ -833,7 +844,7 @@ section {
       </div>
     </div>
     <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
+      <div class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12,2 L15,9 L22,9 L16.5,14 L18.5,21 L12,17 L5.5,21 L7.5,14 L2,9 L9,9 Z" fill="#f5a623"/></svg></div>
       <blockquote>"They turned our rough concept into a polished product. Our users can't stop talking about how smooth the experience feels."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar">JT</div>
@@ -866,7 +877,7 @@ section {
         <textarea placeholder="Tell me about your project, timeline, and budget..."></textarea>
       </div>
       <div class="form-group full">
-        <button type="submit" class="btn btn-primary submit-btn magnetic">Send Message <span>→</span></button>
+        <button type="submit" class="btn btn-primary submit-btn magnetic">Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
     </form>
   </div>
@@ -1071,10 +1082,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 function handleSubmit(e) {
   e.preventDefault();
   const btn = e.target.querySelector('.submit-btn');
-  btn.innerHTML = '✓ Message Sent!';
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
   btn.style.background = 'linear-gradient(135deg, #00d4aa, #00b894)';
   setTimeout(() => {
-    btn.innerHTML = 'Send Message <span>→</span>';
+    btn.innerHTML = 'Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
     btn.style.background = '';
     e.target.reset();
   }, 3000);
