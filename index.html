@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Creative Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-2: #1a1a2e;
+  --border: rgba(255,255,255,0.06);
+  --text: #e8e8ed;
+  --text-dim: #7a7a8e;
+  --accent: #6c63ff;
+  --accent-glow: rgba(108,99,255,0.4);
+  --accent-2: #00d4aa;
+  --accent-2-glow: rgba(0,212,170,0.3);
+  --gradient: linear-gradient(135deg, #6c63ff, #00d4aa);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: #fff; }
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1.5px solid rgba(108,99,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+.cursor-dot.hover { width: 50px; height: 50px; background: rgba(108,99,255,0.15); }
+.cursor-ring.hover { width: 60px; height: 60px; border-color: var(--accent); }
+
+/* ===== CANVAS BG ===== */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(10,10,15,0.6);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav.visible { transform: translateY(0); }
+.nav-logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--gradient);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 3rem;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  width: fit-content;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--accent-2);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 900px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s 0.4s forwards;
+}
+.hero h1 .gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-dim);
+  max-width: 550px;
+  line-height: 1.7;
+  margin-top: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s 0.6s forwards;
+}
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s 0.8s forwards;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: none;
+  transition: var(--transition);
+  border: none;
+  font-family: inherit;
+}
+.btn-primary {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 4px 25px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px var(--accent-glow);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: rgba(108,99,255,0.05);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s forwards;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ===== SECTION SHARED ===== */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 3rem;
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 4rem;
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== PROJECTS GRID ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: none;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  position: relative;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 0;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(108,99,255,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
+}
+.project-card:hover::before { opacity: 0.04; }
+.project-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.project-img .placeholder-art {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  z-index: 1;
+}
+.project-img .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--surface));
+  z-index: 2;
+}
+.project-info {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem;
+}
+.project-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+.project-tags span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+  background: rgba(108,99,255,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(108,99,255,0.15);
+}
+.project-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.project-info p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap 0.3s;
+}
+.project-link:hover { gap: 0.8rem; }
+
+/* ===== SKILLS MARQUEE ===== */
+.marquee-section {
+  padding: 4rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.marquee-item:hover { color: var(--text); }
+.marquee-item .icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 450px;
+}
+.about-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius);
+  background: var(--gradient);
+  opacity: 0.3;
+  z-index: -1;
+  animation: rotateBorder 8s linear infinite;
+}
+.about-content h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.about-content p {
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+.stats-row {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.stat-item .stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-item .stat-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 0.3rem;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: 1rem 0;
+}
+.testimonial-card {
+  min-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.testimonial-card:hover {
+  border-color: rgba(108,99,255,0.2);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.testimonial-card .stars {
+  color: #f5a623;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+.testimonial-card blockquote {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.testimonial-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.testimonial-name { font-weight: 600; font-size: 0.85rem; }
+.testimonial-role { font-size: 0.75rem; color: var(--text-dim); }
+
+/* ===== CONTACT ===== */
+.contact-wrapper {
+  max-width: 700px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.form-group input,
+.form-group textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.2rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.submit-btn {
+  margin-top: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-left { color: var(--text-dim); font-size: 0.8rem; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* ===== MAGNETIC BUTTON EFFECT ===== */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes scrollPulse {
+  0% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ===== NOISE OVERLAY ===== */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  section { padding: 5rem 1.5rem; }
+  .hero { padding: 0 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: auto; }
+  .stats-row { gap: 2rem; }
+  .footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+  .btn, .project-card, .nav-links a { cursor: pointer; }
+}
+</style>
+</head>
+<body>
+
+<!-- Noise overlay -->
+<div class="noise"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Particle canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">&lt;/dev&gt;</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-badge"><span class="dot"></span> Available for new projects</div>
+  <h1>I craft <span class="gradient-text">digital<br>experiences</span> that matter.</h1>
+  <p class="hero-sub">Full-stack developer & designer building high-performance applications with pixel-perfect interfaces and buttery-smooth interactions.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary magnetic">View Projects <span>→</span></a>
+    <a href="#contact" class="btn btn-outline magnetic">Get in Touch</a>
+  </div>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Skills Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="icon">⚛️</span> React</div>
+    <div class="marquee-item"><span class="icon">🟢</span> Node.js</div>
+    <div class="marquee-item"><span class="icon">🔷</span> TypeScript</div>
+    <div class="marquee-item"><span class="icon">🐍</span> Python</div>
+    <div class="marquee-item"><span class="icon">🎨</span> Figma</div>
+    <div class="marquee-item"><span class="icon">☁️</span> AWS</div>
+    <div class="marquee-item"><span class="icon">🐳</span> Docker</div>
+    <div class="marquee-item"><span class="icon">🗄️</span> PostgreSQL</div>
+    <div class="marquee-item"><span class="icon">🔥</span> Next.js</div>
+    <div class="marquee-item"><span class="icon">📱</span> React Native</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span class="icon">⚛️</span> React</div>
+    <div class="marquee-item"><span class="icon">🟢</span> Node.js</div>
+    <div class="marquee-item"><span class="icon">🔷</span> TypeScript</div>
+    <div class="marquee-item"><span class="icon">🐍</span> Python</div>
+    <div class="marquee-item"><span class="icon">🎨</span> Figma</div>
+    <div class="marquee-item"><span class="icon">☁️</span> AWS</div>
+    <div class="marquee-item"><span class="icon">🐳</span> Docker</div>
+    <div class="marquee-item"><span class="icon">🗄️</span> PostgreSQL</div>
+    <div class="marquee-item"><span class="icon">🔥</span> Next.js</div>
+    <div class="marquee-item"><span class="icon">📱</span> React Native</div>
+  </div>
+</div>
+
+<!-- Projects -->
+<section id="work">
+  <div class="reveal">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-desc">A curated selection of recent work spanning web apps, mobile experiences, and creative experiments.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a1a3e, #2d1b69);">
+        <div class="placeholder-art">🚀</div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span></div>
+        <h3>Nebula Dashboard</h3>
+        <p>Real-time analytics platform with live data visualization, team collaboration, and AI-powered insights.</p>
+        <a href="#" class="project-link">View Project <span>→</span></a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img" style="background: linear-gradient(135deg, #0d2b1a, #1a4a2e);">
+        <div class="placeholder-art">🌿</div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>React Native</span><span>Firebase</span></div>
+        <h3>EcoTrack</h3>
+        <p>Mobile app helping users reduce their carbon footprint through daily challenges and community leaderboards.</p>
+        <a href="#" class="project-link">View Project <span>→</span></a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img" style="background: linear-gradient(135deg, #2a1a0d, #4a2e1a);">
+        <div class="placeholder-art">🎵</div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>Vue 3</span><span>Web Audio API</span></div>
+        <h3>SoundScape</h3>
+        <p>Collaborative music creation tool with real-time mixing, effects processing, and browser-based DAW.</p>
+        <a href="#" class="project-link">View Project <span>→</span></a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a0d2a, #2e1a4a);">
+        <div class="placeholder-art">🤖</div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>Python</span><span>GPT-4</span><span>FastAPI</span></div>
+        <h3>ChatForge</h3>
+        <p>AI-powered customer support platform with custom training, sentiment analysis, and multi-language support.</p>
+        <a href="#" class="project-link">View Project <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-avatar">👨‍💻</div>
+    </div>
+    <div class="about-content reveal">
+      <p class="section-label">About Me</p>
+      <h3>Building the web, one pixel at a time.</h3>
+      <p>I'm a creative developer with 8+ years of experience shipping products that people love. I bridge the gap between design and engineering, obsessing over every detail from interaction design to database optimization.</p>
+      <p>When I'm not coding, you'll find me exploring generative art, contributing to open source, or mentoring the next wave of developers.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="reveal">
+    <p class="section-label">Kind Words</p>
+    <h2 class="section-title">What People Say</h2>
+  </div>
+  <div class="testimonials-track reveal">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Exceptional attention to detail and a rare ability to translate complex requirements into elegant solutions. A true craftsman."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SK</div>
+        <div>
+          <div class="testimonial-name">Sarah Kim</div>
+          <div class="testimonial-role">CTO, TechFlow</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Delivered ahead of schedule with performance metrics that exceeded our targets. The dashboard they built handles 10k concurrent users effortlessly."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MR</div>
+        <div>
+          <div class="testimonial-name">Marcus Rivera</div>
+          <div class="testimonial-role">Founder, DataPulse</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The best developer experience I've had. Communication was seamless, code quality was pristine, and the UI looks absolutely stunning."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">LW</div>
+        <div>
+          <div class="testimonial-name">Lisa Wang</div>
+          <div class="testimonial-role">Product Lead, CraftApp</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"They turned our rough concept into a polished product. Our users can't stop talking about how smooth the experience feels."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">JT</div>
+        <div>
+          <div class="testimonial-name">James Torres</div>
+          <div class="testimonial-role">CEO, Bloom Studio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-wrapper reveal">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Let's Build Something<br>Amazing Together</h2>
+    <p class="section-desc">Have a project in mind? I'd love to hear about it. Drop me a message and let's turn your vision into reality.</p>
+    <form class="contact-grid" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group full">
+        <label>Project Details</label>
+        <textarea placeholder="Tell me about your project, timeline, and budget..."></textarea>
+      </div>
+      <div class="form-group full">
+        <button type="submit" class="btn btn-primary submit-btn magnetic">Send Message <span>→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">© 2026 Portfolio. Crafted with care.</div>
+  <div class="footer-links">
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Twitter</a>
+    <a href="#">Dribbble</a>
+  </div>
+</footer>
+
+<script>
+/* ===== PARTICLE CANVAS ===== */
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouse = { x: -1000, y: -1000 };
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 1.5 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    const dx = mouse.x - this.x;
+    const dy = mouse.y - this.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 150) {
+      this.x -= dx * 0.01;
+      this.y -= dy * 0.01;
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(108, 99, 255, ${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+const PARTICLE_COUNT = Math.min(80, Math.floor(window.innerWidth / 20));
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+function connectParticles() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(108, 99, 255, ${0.08 * (1 - dist / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  connectParticles();
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ===== CUSTOM CURSOR ===== */
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let cursorX = 0, cursorY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  cursorX = e.clientX;
+  cursorY = e.clientY;
+  dot.style.left = cursorX + 'px';
+  dot.style.top = cursorY + 'px';
+});
+
+function animateCursor() {
+  ringX += (cursorX - ringX) * 0.15;
+  ringY += (cursorY - ringY) * 0.15;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Hover effect on interactive elements
+document.querySelectorAll('a, button, .project-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    dot.classList.add('hover');
+    ring.classList.add('hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    dot.classList.remove('hover');
+    ring.classList.remove('hover');
+  });
+});
+
+/* ===== MAGNETIC BUTTONS ===== */
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0, 0)';
+  });
+});
+
+/* ===== NAVIGATION SHOW/HIDE ===== */
+let lastScroll = 0;
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const current = window.scrollY;
+  if (current > 100) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+  lastScroll = current;
+});
+
+/* ===== SCROLL REVEAL ===== */
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('active'), i * 100);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+/* ===== 3D CARD TILT ===== */
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-8px) perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'translateY(0) perspective(1000px) rotateY(0) rotateX(0)';
+  });
+});
+
+/* ===== TESTIMONIALS AUTO-SCROLL ===== */
+const track = document.querySelector('.testimonials-track');
+let scrollDir = 1;
+function autoScrollTestimonials() {
+  if (!track) return;
+  track.scrollLeft += scrollDir * 0.5;
+  if (track.scrollLeft >= track.scrollWidth - track.clientWidth) scrollDir = -1;
+  if (track.scrollLeft <= 0) scrollDir = 1;
+  requestAnimationFrame(autoScrollTestimonials);
+}
+autoScrollTestimonials();
+
+/* ===== SMOOTH ANCHOR SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ===== FORM SUBMIT ===== */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.innerHTML = '✓ Message Sent!';
+  btn.style.background = 'linear-gradient(135deg, #00d4aa, #00b894)';
+  setTimeout(() => {
+    btn.innerHTML = 'Send Message <span>→</span>';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+/* ===== TYPING EFFECT ON HERO ===== */
+// Subtle text shimmer on the gradient text
+const gradientText = document.querySelector('.gradient-text');
+if (gradientText) {
+  let hue = 0;
+  function animateGradient() {
+    hue = (hue + 0.5) % 360;
+    gradientText.style.filter = `hue-rotate(${hue}deg)`;
+    requestAnimationFrame(animateGradient);
+  }
+  animateGradient();
+}
+</script>
+</body>
+</html>
