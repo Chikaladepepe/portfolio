@@ -3,59 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — Creative Developer & Designer</title>
-<meta name="description" content="Full-stack developer & designer building high-performance applications with pixel-perfect interfaces and buttery-smooth interactions.">
-<meta name="keywords" content="developer, portfolio, web development, React, Node.js, TypeScript, full-stack">
+<title>Chikaladepepe — Creative Developer & Designer</title>
+<meta name="description" content="Full-stack developer & designer building high-performance web applications, mobile apps, and digital experiences with pixel-perfect interfaces.">
+<meta name="keywords" content="developer, portfolio, web development, React, Node.js, TypeScript, full-stack, designer">
 <meta name="author" content="Chikaladepepe">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://chikaladepepe.github.io/portfolio/">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chikaladepepe.github.io/portfolio/">
-<meta property="og:title" content="Portfolio — Creative Developer & Designer">
+<meta property="og:title" content="Chikaladepepe — Creative Developer & Designer">
 <meta property="og:description" content="Full-stack developer & designer building high-performance applications with pixel-perfect interfaces.">
 <meta property="og:image" content="https://chikaladepepe.github.io/portfolio/og-image.png">
-<meta property="og:site_name" content="Portfolio">
-<!-- Twitter Card -->
+<meta property="og:site_name" content="Chikaladepepe Portfolio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfolio — Creative Developer & Designer">
+<meta name="twitter:title" content="Chikaladepepe — Creative Developer & Designer">
 <meta name="twitter:description" content="Full-stack developer & designer building high-performance applications.">
 <meta name="twitter:image" content="https://chikaladepepe.github.io/portfolio/og-image.png">
-<!-- Favicon (inline SVG) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236c63ff'/><stop offset='100%25' stop-color='%2300d4aa'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='%230a0a0f'/><text x='50' y='68' text-anchor='middle' fill='url(%23g)' font-size='52' font-weight='900' font-family='system-ui'>/d</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%233b82f6'/><stop offset='100%25' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='%230a0e1a'/><text x='50' y='68' text-anchor='middle' fill='url(%23g)' font-size='52' font-weight='900' font-family='system-ui'>/c</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 <style>
 /* ===== RESET & BASE ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --bg: #0a0a0f;
-  --surface: #12121a;
-  --surface-2: #1a1a2e;
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface-2: #1e293b;
   --border: rgba(255,255,255,0.06);
-  --text: #e8e8ed;
-  --text-dim: #7a7a8e;
-  --accent: #6c63ff;
-  --accent-glow: rgba(108,99,255,0.4);
-  --accent-2: #00d4aa;
-  --accent-2-glow: rgba(0,212,170,0.3);
-  --gradient: linear-gradient(135deg, #6c63ff, #00d4aa);
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59,130,246,0.4);
+  --accent-2: #06b6d4;
+  --accent-2-glow: rgba(6,182,212,0.3);
+  --gradient: linear-gradient(135deg, #3b82f6, #06b6d4);
+  --gradient-warm: linear-gradient(135deg, #2563eb, #0891b2);
   --radius: 16px;
   --radius-sm: 10px;
   --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 [data-theme="light"] {
-  --bg: #f5f5f7;
+  --bg: #f0f4ff;
   --surface: #ffffff;
-  --surface-2: #eeeef0;
+  --surface-2: #e8eef8;
   --border: rgba(0,0,0,0.08);
-  --text: #1d1d1f;
-  --text-dim: #6e6e73;
-  --accent: #5a52d5;
-  --accent-glow: rgba(90,82,213,0.3);
-  --accent-2: #00b894;
-  --accent-2-glow: rgba(0,184,148,0.2);
+  --text: #0f172a;
+  --text-dim: #64748b;
+  --accent: #2563eb;
+  --accent-glow: rgba(37,99,235,0.25);
+  --accent-2: #0891b2;
+  --accent-2-glow: rgba(8,145,178,0.2);
 }
 html { scroll-behavior: smooth; }
 body {
@@ -70,7 +72,7 @@ body {
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--accent); color: #fff; }
 
-/* ===== SKIP LINK (accessibility) ===== */
+/* ===== SKIP LINK ===== */
 .skip-link {
   position: fixed;
   top: -100%;
@@ -100,14 +102,14 @@ a { color: inherit; text-decoration: none; }
 .cursor-ring {
   position: fixed;
   width: 40px; height: 40px;
-  border: 1.5px solid rgba(108,99,255,0.5);
+  border: 1.5px solid rgba(59,130,246,0.5);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
   transition: width 0.3s, height 0.3s, border-color 0.3s;
 }
-.cursor-dot.hover { width: 50px; height: 50px; background: rgba(108,99,255,0.15); }
+.cursor-dot.hover { width: 50px; height: 50px; background: rgba(59,130,246,0.15); }
 .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--accent); }
 
 /* ===== CANVAS BG ===== */
@@ -129,12 +131,12 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   align-items: center;
   backdrop-filter: blur(20px);
-  background: rgba(10,10,15,0.6);
+  background: rgba(10,14,26,0.6);
   border-bottom: 1px solid var(--border);
   transform: translateY(-100%);
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-[data-theme="light"] .nav { background: rgba(245,245,247,0.8); }
+[data-theme="light"] .nav { background: rgba(240,244,255,0.85); }
 .nav.visible { transform: translateY(0); }
 .nav-logo {
   font-size: 1.1rem;
@@ -163,8 +165,6 @@ a { color: inherit; text-decoration: none; }
 .nav-links a:hover { color: var(--text); }
 .nav-links a:hover::after { width: 100%; }
 .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-
-/* Theme toggle */
 .theme-toggle {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -202,13 +202,10 @@ a { color: inherit; text-decoration: none; }
   color: var(--text-dim);
   width: fit-content;
   margin-bottom: 2rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s 0.2s forwards;
 }
 .hero-badge .dot {
   width: 6px; height: 6px;
-  background: var(--accent-2);
+  background: #22c55e;
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
@@ -218,10 +215,9 @@ a { color: inherit; text-decoration: none; }
   line-height: 1;
   letter-spacing: -0.04em;
   max-width: 900px;
-  opacity: 0;
-  transform: translateY(40px);
-  animation: fadeUp 1s 0.4s forwards;
 }
+.hero h1 .line { display: block; overflow: hidden; }
+.hero h1 .line span { display: block; }
 .hero h1 .gradient-text {
   background: var(--gradient);
   -webkit-background-clip: text;
@@ -233,17 +229,11 @@ a { color: inherit; text-decoration: none; }
   max-width: 550px;
   line-height: 1.7;
   margin-top: 1.5rem;
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUp 1s 0.6s forwards;
 }
 .hero-cta {
   display: flex;
   gap: 1rem;
   margin-top: 3rem;
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUp 1s 0.8s forwards;
 }
 .btn {
   display: inline-flex;
@@ -277,7 +267,7 @@ a { color: inherit; text-decoration: none; }
 }
 .btn-outline:hover {
   border-color: var(--accent);
-  background: rgba(108,99,255,0.05);
+  background: rgba(59,130,246,0.05);
 }
 .hero-scroll {
   position: absolute;
@@ -290,8 +280,6 @@ a { color: inherit; text-decoration: none; }
   gap: 0.5rem;
   color: var(--text-dim);
   font-size: 0.75rem;
-  opacity: 0;
-  animation: fadeUp 1s 1.2s forwards;
 }
 .scroll-line {
   width: 1px; height: 60px;
@@ -328,17 +316,36 @@ section {
   margin-bottom: 4rem;
 }
 
-/* ===== REVEAL ANIMATIONS ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+/* ===== PROJECT FILTERS ===== */
+.filter-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
 }
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+.filter-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  cursor: none;
+  transition: var(--transition);
 }
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.filter-btn.active {
+  background: var(--gradient);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 15px var(--accent-glow);
+}
+.filter-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 100px; }
 
 /* ===== PROJECTS GRID ===== */
 .projects-grid {
@@ -369,10 +376,19 @@ section {
 }
 .project-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(108,99,255,0.3);
+  border-color: rgba(59,130,246,0.3);
   box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
 }
 .project-card:hover::before { opacity: 0.04; }
+.project-card.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 .project-img {
   position: relative;
   height: 220px;
@@ -409,9 +425,9 @@ section {
   font-weight: 500;
   padding: 0.3rem 0.7rem;
   border-radius: 100px;
-  background: rgba(108,99,255,0.1);
+  background: rgba(59,130,246,0.1);
   color: var(--accent);
-  border: 1px solid rgba(108,99,255,0.15);
+  border: 1px solid rgba(59,130,246,0.15);
 }
 .project-info h3 {
   font-size: 1.2rem;
@@ -556,7 +572,7 @@ section {
   flex-shrink: 0;
 }
 .testimonial-card:hover {
-  border-color: rgba(108,99,255,0.2);
+  border-color: rgba(59,130,246,0.2);
   box-shadow: 0 10px 40px rgba(0,0,0,0.3);
 }
 .testimonial-card .stars {
@@ -686,7 +702,7 @@ section {
 .footer-social a:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(108,99,255,0.1);
+  background: rgba(59,130,246,0.1);
 }
 .footer-social svg { width: 16px; height: 16px; }
 .footer-bottom {
@@ -782,18 +798,25 @@ section {
   justify-content: center;
   flex-shrink: 0;
 }
-.toast-success .toast-icon { background: rgba(0,212,170,0.15); color: #00d4aa; }
-.toast-error .toast-icon { background: rgba(255,80,80,0.15); color: #ff5050; }
+.toast-success .toast-icon { background: rgba(34,197,94,0.15); color: #22c55e; }
+.toast-error .toast-icon { background: rgba(239,68,68,0.15); color: #ef4444; }
 
-/* ===== MAGNETIC BUTTON EFFECT ===== */
+/* ===== MAGNETIC BUTTON ===== */
 .magnetic {
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* ===== KEYFRAMES ===== */
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
+/* ===== PARALLAX ORB ===== */
+.parallax-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
 }
+
+/* ===== KEYFRAMES ===== */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
@@ -827,7 +850,8 @@ section {
 @media print {
   .cursor-dot, .cursor-ring, .noise, #particle-canvas,
   .nav, .hero-scroll, .cookie-banner, .toast-container,
-  .theme-toggle, .footer-social, .magnetic { display: none !important; }
+  .theme-toggle, .footer-social, .magnetic, .filter-bar,
+  .parallax-orb { display: none !important; }
   body { background: #fff; color: #000; cursor: auto; }
   section { padding: 2rem 0; break-inside: avoid; }
   .hero { min-height: auto; padding: 2rem 0; }
@@ -851,32 +875,30 @@ section {
   .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
   .cursor-dot, .cursor-ring { display: none; }
   body { cursor: auto; }
-  .btn, .project-card, .nav-links a, .theme-toggle, .cookie-btn { cursor: pointer; }
+  .btn, .project-card, .nav-links a, .theme-toggle, .cookie-btn, .filter-btn { cursor: pointer; }
   .cookie-banner { flex-direction: column; padding: 1.2rem 1.5rem; }
+  .filter-bar { gap: 0.4rem; }
+  .filter-btn { padding: 0.4rem 0.9rem; font-size: 0.75rem; }
 }
 </style>
 </head>
 <body>
 
-<!-- Skip link for accessibility -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- Noise overlay -->
 <div class="noise" aria-hidden="true"></div>
-
-<!-- Custom cursor (decorative, hidden on mobile) -->
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
-
-<!-- Particle canvas -->
 <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
-<!-- Toast container -->
 <div class="toast-container" role="status" aria-live="polite" id="toast-container"></div>
+
+<!-- Parallax background orbs -->
+<div class="parallax-orb" id="orb1" style="width:600px;height:600px;background:#3b82f6;top:-200px;right:-200px;" aria-hidden="true"></div>
+<div class="parallax-orb" id="orb2" style="width:500px;height:500px;background:#06b6d4;bottom:-150px;left:-150px;" aria-hidden="true"></div>
+<div class="parallax-orb" id="orb3" style="width:400px;height:400px;background:#2563eb;top:50%;left:50%;transform:translate(-50%,-50%);" aria-hidden="true"></div>
 
 <!-- Navigation -->
 <nav class="nav" id="nav" aria-label="Main navigation">
-  <a href="#hero" class="nav-logo" aria-label="Home">&lt;/dev&gt;</a>
+  <a href="#hero" class="nav-logo" aria-label="Home">&lt;/c&gt;</a>
   <div class="nav-links">
     <a href="#work">Work</a>
     <a href="#about">About</a>
@@ -894,8 +916,12 @@ section {
 <!-- Hero -->
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="hero-badge"><span class="dot" aria-hidden="true"></span> Available for new projects</div>
-  <h1>I craft <span class="gradient-text">digital<br>experiences</span> that matter.</h1>
-  <p class="hero-sub">Full-stack developer & designer building high-performance applications with pixel-perfect interfaces and buttery-smooth interactions.</p>
+  <h1>
+    <span class="line"><span>I craft</span></span>
+    <span class="line"><span class="gradient-text">digital experiences</span></span>
+    <span class="line"><span>that matter.</span></span>
+  </h1>
+  <p class="hero-sub">Full-stack developer & designer building high-performance web applications, mobile experiences, and creative digital products with pixel-perfect interfaces.</p>
   <div class="hero-cta">
     <a href="#work" class="btn btn-primary magnetic">View Projects <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     <a href="#contact" class="btn btn-outline magnetic">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -917,7 +943,7 @@ section {
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M12,28 Q8,28 8,24 L8,18 Q8,10 16,10 L18,10 Q18,6 22,6 L26,6 Q30,6 30,10 L32,10 Q38,10 38,18 L38,22 Q38,28 32,28 Z" fill="none" stroke="#FF9900" stroke-width="1.5"/><path d="M10,30 L30,30 Q32,30 32,28 L32,26 Q32,24 30,24 L10,24 Q8,24 8,26 L8,28 Q8,30 10,30 Z" fill="#FF9900" opacity="0.3"/><text x="20" y="21" text-anchor="middle" fill="#FF9900" font-size="9" font-weight="700" font-family="Inter,sans-serif">AWS</text></svg></span> AWS</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,26 L8,22 Q8,14 16,12 L17,12 Q18,8 22,8 L24,8 Q28,8 28,12 L29,12 Q36,12 36,18 L36,22 Q36,26 30,26 Z" fill="none" stroke="#2496ED" stroke-width="1.5"/><rect x="14" y="28" width="3" height="4" rx="1" fill="#2496ED"/><rect x="19" y="28" width="3" height="5" rx="1" fill="#2496ED"/><rect x="24" y="28" width="3" height="3" rx="1" fill="#2496ED"/></svg></span> Docker</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="22" rx="12" ry="10" fill="none" stroke="#4169E1" stroke-width="1.5"/><circle cx="16" cy="19" r="2" fill="#4169E1"/><circle cx="24" cy="19" r="2" fill="#4169E1"/><path d="M14,26 Q20,30 26,26" fill="none" stroke="#4169E1" stroke-width="1.2"/><path d="M20,12 L20,8 M16,13 L13,9 M24,13 L27,9" stroke="#4169E1" stroke-width="1.2" stroke-linecap="round"/></svg></span> PostgreSQL</div>
-    <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
+    <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="8" y="4" width="24" height="32" rx="4" fill="none" stroke="#61DAFB" stroke-width="1.5"/><circle cx="20" cy="32" r="2" fill="#61DAFB" opacity="0.5"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(60 20 17)"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(120 20 17)"/><circle cx="20" cy="17" r="2" fill="#61DAFB"/></svg></span> React Native</div>
     <!-- Duplicate for seamless loop -->
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="none" stroke="#61DAFB" stroke-width="1.5" opacity="0.3"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#61DAFB" stroke-width="1.2" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="3" fill="#61DAFB"/></svg></span> React</div>
@@ -928,7 +954,7 @@ section {
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M12,28 Q8,28 8,24 L8,18 Q8,10 16,10 L18,10 Q18,6 22,6 L26,6 Q30,6 30,10 L32,10 Q38,10 38,18 L38,22 Q38,28 32,28 Z" fill="none" stroke="#FF9900" stroke-width="1.5"/><path d="M10,30 L30,30 Q32,30 32,28 L32,26 Q32,24 30,24 L10,24 Q8,24 8,26 L8,28 Q8,30 10,30 Z" fill="#FF9900" opacity="0.3"/><text x="20" y="21" text-anchor="middle" fill="#FF9900" font-size="9" font-weight="700" font-family="Inter,sans-serif">AWS</text></svg></span> AWS</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,26 L8,22 Q8,14 16,12 L17,12 Q18,8 22,8 L24,8 Q28,8 28,12 L29,12 Q36,12 36,18 L36,22 Q36,26 30,26 Z" fill="none" stroke="#2496ED" stroke-width="1.5"/><rect x="14" y="28" width="3" height="4" rx="1" fill="#2496ED"/><rect x="19" y="28" width="3" height="5" rx="1" fill="#2496ED"/><rect x="24" y="28" width="3" height="3" rx="1" fill="#2496ED"/></svg></span> Docker</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><ellipse cx="20" cy="22" rx="12" ry="10" fill="none" stroke="#4169E1" stroke-width="1.5"/><circle cx="16" cy="19" r="2" fill="#4169E1"/><circle cx="24" cy="19" r="2" fill="#4169E1"/><path d="M14,26 Q20,30 26,26" fill="none" stroke="#4169E1" stroke-width="1.2"/><path d="M20,12 L20,8 M16,13 L13,9 M24,13 L27,9" stroke="#4169E1" stroke-width="1.2" stroke-linecap="round"/></svg></span> PostgreSQL</div>
-    <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
+    <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#111" stroke="#333" stroke-width="1"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Inter,sans-serif">N</text><path d="M28,6 L34,14" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/></svg></span> Next.js</div>
     <div class="marquee-item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="8" y="4" width="24" height="32" rx="4" fill="none" stroke="#61DAFB" stroke-width="1.5"/><circle cx="20" cy="32" r="2" fill="#61DAFB" opacity="0.5"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(60 20 17)"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1" transform="rotate(120 20 17)"/><circle cx="20" cy="17" r="2" fill="#61DAFB"/></svg></span> React Native</div>
   </div>
 </div>
@@ -940,53 +966,92 @@ section {
     <h2 class="section-title" id="work-title">Featured Projects</h2>
     <p class="section-desc">A curated selection of recent work spanning web apps, mobile experiences, and creative experiments.</p>
   </div>
+  <!-- Filter Bar -->
+  <div class="filter-bar reveal" role="toolbar" aria-label="Filter projects by technology">
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+    <button class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+    <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+    <button class="filter-btn" data-filter="ai" aria-pressed="false">AI / ML</button>
+    <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+  </div>
   <div class="projects-grid">
-    <article class="project-card reveal">
-      <div class="project-img" style="background: linear-gradient(135deg, #1a1a3e, #2d1b69);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="40" cy="30" r="1.5" fill="#6c63ff" opacity="0.6"/><circle cx="80" cy="20" r="1" fill="#6c63ff" opacity="0.4"/><circle cx="150" cy="40" r="1.5" fill="#6c63ff" opacity="0.5"/><circle cx="120" cy="55" r="1" fill="#a78bfa" opacity="0.4"/><circle cx="170" cy="25" r="1" fill="#818cf8" opacity="0.3"/><circle cx="55" cy="60" r="1" fill="#a78bfa" opacity="0.3"/><circle cx="100" cy="35" r="1.5" fill="#c4b5fd" opacity="0.5"/><circle cx="160" cy="65" r="1" fill="#6c63ff" opacity="0.4"/><path d="M100,30 L95,80 L88,85 L100,120 L112,85 L105,80 Z" fill="none" stroke="#6c63ff" stroke-width="1.5"/><circle cx="100" cy="70" r="8" fill="none" stroke="#a78bfa" stroke-width="1"/><circle cx="100" cy="70" r="3" fill="#6c63ff"/><path d="M75,110 L88,85" stroke="#6c63ff" stroke-width="1" opacity="0.5"/><path d="M125,110 L112,85" stroke="#6c63ff" stroke-width="1" opacity="0.5"/><ellipse cx="100" cy="130" rx="20" ry="5" fill="#6c63ff" opacity="0.1"/></svg></div>
+    <!-- Project 1 -->
+    <article class="project-card reveal" data-tags="fullstack frontend">
+      <div class="project-img" style="background: linear-gradient(135deg, #0c1a3a, #1e3a6e);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="40" cy="30" r="1.5" fill="#3b82f6" opacity="0.6"/><circle cx="80" cy="20" r="1" fill="#3b82f6" opacity="0.4"/><circle cx="150" cy="40" r="1.5" fill="#3b82f6" opacity="0.5"/><circle cx="120" cy="55" r="1" fill="#60a5fa" opacity="0.4"/><circle cx="170" cy="25" r="1" fill="#93c5fd" opacity="0.3"/><circle cx="100" cy="35" r="1.5" fill="#bfdbfe" opacity="0.5"/><path d="M100,30 L95,80 L88,85 L100,120 L112,85 L105,80 Z" fill="none" stroke="#3b82f6" stroke-width="1.5"/><circle cx="100" cy="70" r="8" fill="none" stroke="#60a5fa" stroke-width="1"/><circle cx="100" cy="70" r="3" fill="#3b82f6"/><path d="M75,110 L88,85" stroke="#3b82f6" stroke-width="1" opacity="0.5"/><path d="M125,110 L112,85" stroke="#3b82f6" stroke-width="1" opacity="0.5"/><ellipse cx="100" cy="130" rx="20" ry="5" fill="#3b82f6" opacity="0.1"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span></div>
+        <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span></div>
         <h3>Nebula Dashboard</h3>
-        <p>Real-time analytics platform with live data visualization, team collaboration, and AI-powered insights.</p>
-        <a href="#contact" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <p>Real-time analytics platform with live data visualization, team collaboration workspaces, and AI-powered insights for SaaS teams.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <article class="project-card reveal">
-      <div class="project-img" style="background: linear-gradient(135deg, #0d2b1a, #1a4a2e);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="80" r="50" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.2"/><circle cx="100" cy="80" r="35" fill="none" stroke="#00d4aa" stroke-width="0.8" opacity="0.15"/><path d="M100,30 Q130,50 120,80 Q115,95 100,100 Q85,95 80,80 Q70,50 100,30 Z" fill="none" stroke="#00d4aa" stroke-width="1.5"/><path d="M100,50 Q100,30 100,30" fill="none" stroke="#00d4aa" stroke-width="1"/><path d="M100,60 L80,75" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.6"/><path d="M100,70 L120,80" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.6"/><path d="M100,80 L85,90" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0.4"/><circle cx="60" cy="50" r="1" fill="#00d4aa" opacity="0.4"/><circle cx="140" cy="45" r="1.5" fill="#34d399" opacity="0.5"/><circle cx="50" cy="90" r="1" fill="#34d399" opacity="0.3"/><circle cx="150" cy="100" r="1" fill="#00d4aa" opacity="0.3"/><path d="M70,120 Q100,110 130,120" fill="none" stroke="#00d4aa" stroke-width="0.8" opacity="0.3"/></svg></div>
+    <!-- Project 2 -->
+    <article class="project-card reveal" data-tags="mobile">
+      <div class="project-img" style="background: linear-gradient(135deg, #0a2e1f, #134e2e);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="80" r="50" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.2"/><circle cx="100" cy="80" r="35" fill="none" stroke="#22c55e" stroke-width="0.8" opacity="0.15"/><path d="M100,30 Q130,50 120,80 Q115,95 100,100 Q85,95 80,80 Q70,50 100,30 Z" fill="none" stroke="#22c55e" stroke-width="1.5"/><path d="M100,50 L80,75" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.6"/><path d="M100,70 L120,80" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.6"/><path d="M100,80 L85,90" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.4"/><circle cx="60" cy="50" r="1" fill="#22c55e" opacity="0.4"/><circle cx="140" cy="45" r="1.5" fill="#4ade80" opacity="0.5"/><circle cx="50" cy="90" r="1" fill="#4ade80" opacity="0.3"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>React Native</span><span>Firebase</span></div>
+        <div class="project-tags"><span>React Native</span><span>Firebase</span><span>Node.js</span></div>
         <h3>EcoTrack</h3>
-        <p>Mobile app helping users reduce their carbon footprint through daily challenges and community leaderboards.</p>
-        <a href="#contact" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <p>Mobile app helping users reduce their carbon footprint through daily challenges, gamified streaks, and community leaderboards.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <article class="project-card reveal">
-      <div class="project-img" style="background: linear-gradient(135deg, #2a1a0d, #4a2e1a);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><path d="M40,100 L40,45 L120,35 L120,90" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="40" cy="100" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="120" cy="90" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/><path d="M52,45 Q80,55 120,35" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="55" cy="40" r="2" fill="#fbbf24" opacity="0.5"/><circle cx="70" cy="30" r="1.5" fill="#fbbf24" opacity="0.4"/><circle cx="85" cy="25" r="1" fill="#fbbf24" opacity="0.3"/><path d="M140,50 Q150,40 160,50 Q170,60 160,70" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.4"/><path d="M150,70 Q155,65 160,70 Q165,75 160,80" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/><line x1="45" y1="120" x2="45" y2="130" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="55" y1="120" x2="55" y2="135" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="65" y1="120" x2="65" y2="125" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="75" y1="120" x2="75" y2="140" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="85" y1="120" x2="85" y2="128" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="95" y1="120" x2="95" y2="132" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="105" y1="120" x2="105" y2="122" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/><line x1="115" y1="120" x2="115" y2="138" stroke="#f59e0b" stroke-width="0.8" opacity="0.3"/></svg></div>
+    <!-- Project 3 -->
+    <article class="project-card reveal" data-tags="frontend design">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a0d2a, #2e1a4a);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><path d="M40,100 L40,45 L120,35 L120,90" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="40" cy="100" r="12" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="120" cy="90" r="12" fill="none" stroke="#a78bfa" stroke-width="2"/><path d="M52,45 Q80,55 120,35" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="55" cy="40" r="2" fill="#c4b5fd" opacity="0.5"/><circle cx="70" cy="30" r="1.5" fill="#c4b5fd" opacity="0.4"/><circle cx="85" cy="25" r="1" fill="#c4b5fd" opacity="0.3"/><path d="M140,50 Q150,40 160,50 Q170,60 160,70" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0.4"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>Vue 3</span><span>Web Audio API</span></div>
+        <div class="project-tags"><span>Vue 3</span><span>Web Audio API</span><span>Canvas</span></div>
         <h3>SoundScape</h3>
-        <p>Collaborative music creation tool with real-time mixing, effects processing, and browser-based DAW.</p>
-        <a href="#contact" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <p>Collaborative music creation tool with real-time mixing, visual effects processing, and browser-based DAW capabilities.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <article class="project-card reveal">
-      <div class="project-img" style="background: linear-gradient(135deg, #1a0d2a, #2e1a4a);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="70" y="45" width="60" height="50" rx="12" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="88" cy="68" r="6" fill="none" stroke="#a78bfa" stroke-width="1.5"/><circle cx="88" cy="68" r="2.5" fill="#a78bfa"/><circle cx="112" cy="68" r="6" fill="none" stroke="#a78bfa" stroke-width="1.5"/><circle cx="112" cy="68" r="2.5" fill="#a78bfa"/><path d="M90,82 Q100,88 110,82" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="45" x2="100" y2="32" stroke="#a78bfa" stroke-width="2"/><circle cx="100" cy="30" r="3" fill="#6c63ff"/><line x1="60" y1="70" x2="70" y2="70" stroke="#a78bfa" stroke-width="2"/><line x1="130" y1="70" x2="140" y2="70" stroke="#a78bfa" stroke-width="2"/><rect x="82" y="95" width="36" height="25" rx="5" fill="none" stroke="#a78bfa" stroke-width="1.5"/><line x1="90" y1="103" x2="110" y2="103" stroke="#a78bfa" stroke-width="1" opacity="0.5"/><line x1="90" y1="108" x2="105" y2="108" stroke="#a78bfa" stroke-width="1" opacity="0.5"/><line x1="90" y1="113" x2="108" y2="113" stroke="#a78bfa" stroke-width="1" opacity="0.3"/><circle cx="55" cy="55" r="1" fill="#818cf8" opacity="0.4"/><circle cx="145" cy="45" r="1.5" fill="#a78bfa" opacity="0.3"/><circle cx="50" cy="100" r="1" fill="#6c63ff" opacity="0.3"/><circle cx="150" cy="95" r="1" fill="#818cf8" opacity="0.3"/></svg></div>
+    <!-- Project 4 -->
+    <article class="project-card reveal" data-tags="ai fullstack">
+      <div class="project-img" style="background: linear-gradient(135deg, #0c1a3a, #0e3a6e);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="70" y="45" width="60" height="50" rx="12" fill="none" stroke="#06b6d4" stroke-width="2"/><circle cx="88" cy="68" r="6" fill="none" stroke="#06b6d4" stroke-width="1.5"/><circle cx="88" cy="68" r="2.5" fill="#06b6d4"/><circle cx="112" cy="68" r="6" fill="none" stroke="#06b6d4" stroke-width="1.5"/><circle cx="112" cy="68" r="2.5" fill="#06b6d4"/><path d="M90,82 Q100,88 110,82" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="45" x2="100" y2="32" stroke="#06b6d4" stroke-width="2"/><circle cx="100" cy="30" r="3" fill="#0891b2"/><line x1="60" y1="70" x2="70" y2="70" stroke="#06b6d4" stroke-width="2"/><line x1="130" y1="70" x2="140" y2="70" stroke="#06b6d4" stroke-width="2"/><rect x="82" y="95" width="36" height="25" rx="5" fill="none" stroke="#06b6d4" stroke-width="1.5"/><line x1="90" y1="103" x2="110" y2="103" stroke="#06b6d4" stroke-width="1" opacity="0.5"/><line x1="90" y1="108" x2="105" y2="108" stroke="#06b6d4" stroke-width="1" opacity="0.5"/></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
         <div class="project-tags"><span>Python</span><span>GPT-4</span><span>FastAPI</span></div>
         <h3>ChatForge</h3>
-        <p>AI-powered customer support platform with custom training, sentiment analysis, and multi-language support.</p>
-        <a href="#contact" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <p>AI-powered customer support platform with custom knowledge base training, sentiment analysis, and real-time multi-language chat.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+    <!-- Project 5 -->
+    <article class="project-card reveal" data-tags="design frontend">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a1a0d, #2e2e1a);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="50" y="30" width="100" height="70" rx="8" fill="none" stroke="#eab308" stroke-width="1.5"/><line x1="50" y1="50" x2="150" y2="50" stroke="#eab308" stroke-width="0.8" opacity="0.3"/><circle cx="60" cy="40" r="3" fill="#facc15" opacity="0.6"/><circle cx="70" cy="40" r="3" fill="#22c55e" opacity="0.6"/><circle cx="80" cy="40" r="3" fill="#ef4444" opacity="0.6"/><rect x="60" y="60" width="30" height="25" rx="3" fill="none" stroke="#eab308" stroke-width="1" opacity="0.5"/><rect x="100" y="60" width="40" height="10" rx="2" fill="#eab308" opacity="0.15"/><rect x="100" y="75" width="35" height="8" rx="2" fill="#eab308" opacity="0.1"/><rect x="100" y="88" width="40" height="5" rx="2" fill="#eab308" opacity="0.08"/><circle cx="30" cy="50" r="1" fill="#facc15" opacity="0.3"/><circle cx="170" cy="80" r="1.5" fill="#eab308" opacity="0.4"/></svg></div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>Figma</span><span>React</span><span>Tailwind</span></div>
+        <h3>PixelCraft UI</h3>
+        <p>Open-source component library and design system with 60+ accessible components, dark mode, and Figma design tokens.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+    <!-- Project 6 -->
+    <article class="project-card reveal" data-tags="ai mobile">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a0a0a, #3a1515);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="70" r="35" fill="none" stroke="#f43f5e" stroke-width="1.5"/><circle cx="100" cy="70" r="25" fill="none" stroke="#fb7185" stroke-width="1" opacity="0.5"/><circle cx="100" cy="70" r="15" fill="none" stroke="#f43f5e" stroke-width="0.8" opacity="0.3"/><circle cx="100" cy="70" r="5" fill="#f43f5e" opacity="0.6"/><path d="M100,35 L100,25 M135,70 L145,70 M100,105 L100,115 M65,70 L55,70" stroke="#f43f5e" stroke-width="1" opacity="0.3"/><path d="M125,45 L132,38 M125,95 L132,102 M75,45 L68,38 M75,95 L68,102" stroke="#f43f5e" stroke-width="0.8" opacity="0.2"/><circle cx="50" cy="40" r="1" fill="#fb7185" opacity="0.4"/><circle cx="150" cy="45" r="1.5" fill="#f43f5e" opacity="0.3"/></svg></div>
+        <div class="overlay"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span>TensorFlow</span><span>React Native</span><span>Python</span></div>
+        <h3>VisionLens</h3>
+        <p>AR-powered mobile app that identifies objects in real-time, provides contextual information, and translates text in 40+ languages.</p>
+        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
   </div>
@@ -996,7 +1061,7 @@ section {
 <section id="about" aria-labelledby="about-title">
   <div class="about-grid">
     <div class="about-visual reveal">
-      <div class="about-avatar" aria-hidden="true"><svg viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#00d4aa"/></linearGradient></defs><circle cx="100" cy="72" r="30" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><path d="M55,160 Q55,115 100,105 Q145,115 145,160" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><circle cx="90" cy="68" r="3" fill="#6c63ff"/><circle cx="110" cy="68" r="3" fill="#6c63ff"/><path d="M90,80 Q100,87 110,80" fill="none" stroke="#6c63ff" stroke-width="1.5" stroke-linecap="round"/><rect x="72" y="58" width="56" height="4" rx="2" fill="none" stroke="url(#avatarGrad)" stroke-width="1.5"/><circle cx="45" cy="60" r="1.5" fill="#00d4aa" opacity="0.5"/><circle cx="155" cy="55" r="2" fill="#6c63ff" opacity="0.4"/><circle cx="40" cy="130" r="1" fill="#6c63ff" opacity="0.3"/><circle cx="160" cy="140" r="1.5" fill="#00d4aa" opacity="0.3"/></svg></div>
+      <div class="about-avatar" aria-hidden="true"><svg viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle cx="100" cy="72" r="30" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><path d="M55,160 Q55,115 100,105 Q145,115 145,160" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/><circle cx="90" cy="68" r="3" fill="#3b82f6"/><circle cx="110" cy="68" r="3" fill="#3b82f6"/><path d="M90,80 Q100,87 110,80" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/><rect x="72" y="58" width="56" height="4" rx="2" fill="none" stroke="url(#avatarGrad)" stroke-width="1.5"/><circle cx="45" cy="60" r="1.5" fill="#06b6d4" opacity="0.5"/><circle cx="155" cy="55" r="2" fill="#3b82f6" opacity="0.4"/><circle cx="40" cy="130" r="1" fill="#3b82f6" opacity="0.3"/><circle cx="160" cy="140" r="1.5" fill="#06b6d4" opacity="0.3"/></svg></div>
     </div>
     <div class="about-content reveal">
       <p class="section-label">About Me</p>
@@ -1005,15 +1070,15 @@ section {
       <p>When I'm not coding, you'll find me exploring generative art, contributing to open source, or mentoring the next wave of developers.</p>
       <div class="stats-row">
         <div class="stat-item">
-          <div class="stat-num">50+</div>
+          <div class="stat-num" data-count="50">0+</div>
           <div class="stat-label">Projects Shipped</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">8+</div>
+          <div class="stat-num" data-count="8">0+</div>
           <div class="stat-label">Years Experience</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">30+</div>
+          <div class="stat-num" data-count="30">0+</div>
           <div class="stat-label">Happy Clients</div>
         </div>
       </div>
@@ -1033,10 +1098,7 @@ section {
       <blockquote>"Exceptional attention to detail and a rare ability to translate complex requirements into elegant solutions. A true craftsman."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar" aria-hidden="true">SK</div>
-        <div>
-          <div class="testimonial-name">Sarah Kim</div>
-          <div class="testimonial-role">CTO, TechFlow</div>
-        </div>
+        <div><div class="testimonial-name">Sarah Kim</div><div class="testimonial-role">CTO, TechFlow</div></div>
       </div>
     </article>
     <article class="testimonial-card">
@@ -1044,10 +1106,7 @@ section {
       <blockquote>"Delivered ahead of schedule with performance metrics that exceeded our targets. The dashboard they built handles 10k concurrent users effortlessly."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar" aria-hidden="true">MR</div>
-        <div>
-          <div class="testimonial-name">Marcus Rivera</div>
-          <div class="testimonial-role">Founder, DataPulse</div>
-        </div>
+        <div><div class="testimonial-name">Marcus Rivera</div><div class="testimonial-role">Founder, DataPulse</div></div>
       </div>
     </article>
     <article class="testimonial-card">
@@ -1055,10 +1114,7 @@ section {
       <blockquote>"The best developer experience I've had. Communication was seamless, code quality was pristine, and the UI looks absolutely stunning."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar" aria-hidden="true">LW</div>
-        <div>
-          <div class="testimonial-name">Lisa Wang</div>
-          <div class="testimonial-role">Product Lead, CraftApp</div>
-        </div>
+        <div><div class="testimonial-name">Lisa Wang</div><div class="testimonial-role">Product Lead, CraftApp</div></div>
       </div>
     </article>
     <article class="testimonial-card">
@@ -1066,10 +1122,7 @@ section {
       <blockquote>"They turned our rough concept into a polished product. Our users can't stop talking about how smooth the experience feels."</blockquote>
       <div class="testimonial-author">
         <div class="testimonial-avatar" aria-hidden="true">JT</div>
-        <div>
-          <div class="testimonial-name">James Torres</div>
-          <div class="testimonial-role">CEO, Bloom Studio</div>
-        </div>
+        <div><div class="testimonial-name">James Torres</div><div class="testimonial-role">CEO, Bloom Studio</div></div>
       </div>
     </article>
   </div>
@@ -1107,7 +1160,7 @@ section {
 <footer class="footer" role="contentinfo">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="#hero" class="nav-logo" aria-label="Home">&lt;/dev&gt;</a>
+      <a href="#hero" class="nav-logo" aria-label="Home">&lt;/c&gt;</a>
       <p>Crafting digital experiences with precision and passion. Always open to new collaborations.</p>
       <div class="footer-social">
         <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
@@ -1134,7 +1187,7 @@ section {
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 Portfolio. Crafted with care.</span>
+    <span>&copy; 2026 Chikaladepepe. Crafted with care.</span>
     <div class="footer-legal">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
@@ -1158,10 +1211,7 @@ const ctx = canvas.getContext('2d');
 let particles = [];
 let mouse = { x: -1000, y: -1000 };
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
@@ -1176,19 +1226,17 @@ class Particle {
     this.opacity = Math.random() * 0.5 + 0.1;
   }
   update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
+    this.x += this.speedX; this.y += this.speedY;
     if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
     if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-    const dx = mouse.x - this.x;
-    const dy = mouse.y - this.y;
+    const dx = mouse.x - this.x, dy = mouse.y - this.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
     if (dist < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
   }
   draw() {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(108, 99, 255, ${this.opacity})`;
+    ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`;
     ctx.fill();
   }
 }
@@ -1204,7 +1252,7 @@ function connectParticles() {
       const dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < 120) {
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(108, 99, 255, ${0.08 * (1 - dist / 120)})`;
+        ctx.strokeStyle = `rgba(59, 130, 246, ${0.08 * (1 - dist / 120)})`;
         ctx.lineWidth = 0.5;
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
@@ -1226,13 +1274,11 @@ animateParticles();
 const dot = document.querySelector('.cursor-dot');
 const ring = document.querySelector('.cursor-ring');
 let cursorX = 0, cursorY = 0, ringX = 0, ringY = 0;
-
 document.addEventListener('mousemove', e => {
   mouse.x = e.clientX; mouse.y = e.clientY;
   cursorX = e.clientX; cursorY = e.clientY;
   dot.style.left = cursorX + 'px'; dot.style.top = cursorY + 'px';
 });
-
 function animateCursor() {
   ringX += (cursorX - ringX) * 0.15;
   ringY += (cursorY - ringY) * 0.15;
@@ -1240,7 +1286,6 @@ function animateCursor() {
   requestAnimationFrame(animateCursor);
 }
 animateCursor();
-
 document.querySelectorAll('a, button, .project-card').forEach(el => {
   el.addEventListener('mouseenter', () => { dot.classList.add('hover'); ring.classList.add('hover'); });
   el.addEventListener('mouseleave', () => { dot.classList.remove('hover'); ring.classList.remove('hover'); });
@@ -1257,25 +1302,73 @@ document.querySelectorAll('.magnetic').forEach(btn => {
   btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0, 0)'; });
 });
 
-/* ===== NAVIGATION SHOW/HIDE ===== */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('visible', window.scrollY > 100);
+/* ===== GSAP ANIMATIONS ===== */
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// Hero entrance animation
+const heroTl = gsap.timeline({ delay: 0.3 });
+heroTl
+  .from('.hero-badge', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' })
+  .from('.hero h1 .line span', { y: 120, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.15 }, '-=0.4')
+  .from('.hero-sub', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+  .from('.hero-cta', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+  .from('.hero-scroll', { opacity: 0, duration: 1 }, '-=0.3');
+
+// Nav show/hide
+ScrollTrigger.create({
+  start: 'top -100',
+  onUpdate: (self) => {
+    document.getElementById('nav').classList.toggle('visible', self.direction === -1 || window.scrollY > 100);
+  }
 });
 
-/* ===== SCROLL REVEAL ===== */
-const reveals = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('active'), i * 100);
-      revealObserver.unobserve(entry.target);
+// Parallax orbs
+gsap.to('#orb1', { y: -200, scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+gsap.to('#orb2', { y: 200, x: 100, scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 } });
+gsap.to('#orb3', { scale: 1.5, opacity: 0.05, scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2 } });
+
+// Section reveals with stagger
+document.querySelectorAll('section').forEach(section => {
+  const els = section.querySelectorAll('.reveal');
+  if (els.length === 0) return;
+  gsap.from(els, {
+    opacity: 0, y: 60, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: section, start: 'top 80%', end: 'top 20%', toggleActions: 'play none none none' }
+  });
+});
+
+// Project cards stagger
+gsap.from('.project-card', {
+  opacity: 0, y: 80, scale: 0.95, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+  scrollTrigger: { trigger: '.projects-grid', start: 'top 80%' }
+});
+
+// Stats counter animation
+document.querySelectorAll('.stat-num').forEach(el => {
+  const target = parseInt(el.dataset.count);
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    once: true,
+    onEnter: () => {
+      gsap.to(el, {
+        innerText: target,
+        duration: 2,
+        ease: 'power2.out',
+        snap: { innerText: 1 },
+        onUpdate: function() { el.textContent = Math.round(parseFloat(el.textContent)) + '+'; }
+      });
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-reveals.forEach(el => revealObserver.observe(el));
+});
 
-/* ===== 3D CARD TILT ===== */
+// Marquee speed on scroll
+gsap.to('.marquee-track', {
+  x: '-=200',
+  scrollTrigger: { trigger: '.marquee-section', start: 'top bottom', end: 'bottom top', scrub: 1 }
+});
+
+// 3D Card Tilt
 document.querySelectorAll('.project-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
@@ -1285,6 +1378,30 @@ document.querySelectorAll('.project-card').forEach(card => {
   });
   card.addEventListener('mouseleave', () => {
     card.style.transform = 'translateY(0) perspective(1000px) rotateY(0) rotateX(0)';
+  });
+});
+
+/* ===== PROJECT FILTERS ===== */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+
+    projectCards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const show = filter === 'all' || tags.includes(filter);
+      if (show) {
+        card.classList.remove('hidden');
+        gsap.fromTo(card, { opacity: 0, scale: 0.95, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+      } else {
+        gsap.to(card, { opacity: 0, scale: 0.95, duration: 0.3, ease: 'power2.in', onComplete: () => card.classList.add('hidden') });
+      }
+    });
   });
 });
 
@@ -1300,12 +1417,12 @@ function autoScrollTestimonials() {
 }
 autoScrollTestimonials();
 
-/* ===== SMOOTH ANCHOR SCROLL ===== */
+/* ===== SMOOTH ANCHOR SCROLL (GSAP) ===== */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', e => {
     e.preventDefault();
     const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target) gsap.to(window, { duration: 1, scrollTo: { y: target, offsetY: 80 }, ease: 'power3.inOut' });
   });
 });
 
@@ -1320,26 +1437,20 @@ function showToast(message, type = 'success') {
   toast.innerHTML = `<span class="toast-icon">${iconSvg}</span><span>${message}</span>`;
   container.appendChild(toast);
   requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('visible')));
-  setTimeout(() => {
-    toast.classList.remove('visible');
-    setTimeout(() => toast.remove(), 400);
-  }, 4000);
+  setTimeout(() => { toast.classList.remove('visible'); setTimeout(() => toast.remove(), 400); }, 4000);
 }
 
-/* ===== FORM SUBMIT with rate limiting ===== */
+/* ===== FORM SUBMIT ===== */
 let lastSubmit = 0;
 document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const now = Date.now();
-  if (now - lastSubmit < 10000) {
-    showToast('Please wait a few seconds before sending again.', 'error');
-    return;
-  }
+  if (now - lastSubmit < 10000) { showToast('Please wait a few seconds before sending again.', 'error'); return; }
   lastSubmit = now;
   const btn = e.target.querySelector('.submit-btn');
   btn.disabled = true;
   btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
-  btn.style.background = 'linear-gradient(135deg, #00d4aa, #00b894)';
+  btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
   showToast('Message sent successfully! I\'ll get back to you soon.');
   setTimeout(() => {
     btn.disabled = false;
@@ -1353,34 +1464,23 @@ document.getElementById('contact-form').addEventListener('submit', e => {
 const gradientText = document.querySelector('.gradient-text');
 if (gradientText) {
   let hue = 0;
-  function animateGradient() {
-    hue = (hue + 0.5) % 360;
-    gradientText.style.filter = `hue-rotate(${hue}deg)`;
-    requestAnimationFrame(animateGradient);
-  }
+  function animateGradient() { hue = (hue + 0.3) % 360; gradientText.style.filter = `hue-rotate(${hue}deg)`; requestAnimationFrame(animateGradient); }
   animateGradient();
 }
 
-/* ===== DARK/LIGHT THEME TOGGLE ===== */
+/* ===== THEME TOGGLE ===== */
 const themeToggle = document.getElementById('theme-toggle');
 const iconSun = themeToggle.querySelector('.icon-sun');
 const iconMoon = themeToggle.querySelector('.icon-moon');
-
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
-  if (theme === 'dark') {
-    iconSun.style.display = ''; iconMoon.style.display = 'none';
-  } else {
-    iconSun.style.display = 'none'; iconMoon.style.display = '';
-  }
+  if (theme === 'dark') { iconSun.style.display = ''; iconMoon.style.display = 'none'; }
+  else { iconSun.style.display = 'none'; iconMoon.style.display = ''; }
 }
-
-// Load saved or system preference
 const savedTheme = localStorage.getItem('theme');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
 themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
   setTheme(current === 'dark' ? 'light' : 'dark');
@@ -1389,27 +1489,10 @@ themeToggle.addEventListener('click', () => {
 /* ===== COOKIE CONSENT ===== */
 const cookieBanner = document.getElementById('cookie-banner');
 const cookieAccepted = localStorage.getItem('cookie-accepted');
-
-if (!cookieAccepted) {
-  setTimeout(() => cookieBanner.classList.add('visible'), 2000);
-}
-
-document.getElementById('cookie-accept').addEventListener('click', () => {
-  localStorage.setItem('cookie-accepted', 'true');
-  cookieBanner.classList.remove('visible');
-});
-
-document.getElementById('cookie-decline').addEventListener('click', () => {
-  localStorage.setItem('cookie-accepted', 'declined');
-  cookieBanner.classList.remove('visible');
-});
-
-/* ===== KEYBOARD NAVIGATION ===== */
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    cookieBanner.classList.remove('visible');
-  }
-});
+if (!cookieAccepted) setTimeout(() => cookieBanner.classList.add('visible'), 2000);
+document.getElementById('cookie-accept').addEventListener('click', () => { localStorage.setItem('cookie-accepted', 'true'); cookieBanner.classList.remove('visible'); });
+document.getElementById('cookie-decline').addEventListener('click', () => { localStorage.setItem('cookie-accepted', 'declined'); cookieBanner.classList.remove('visible'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cookieBanner.classList.remove('visible'); });
 </script>
 </body>
 </html>
