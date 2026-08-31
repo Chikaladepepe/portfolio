@@ -968,7 +968,7 @@ section {
   </div>
   <div class="projects-grid">
     <!-- Project 1: LuxMinima -->
-    <article class="project-card reveal" data-tags="frontend design">
+    <article class="project-card" data-tags="frontend design">
       <div class="project-img" style="background: linear-gradient(135deg, #1a1812, #2a2418);">
         <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="70" r="40" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.3"/><circle cx="100" cy="70" r="25" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.2"/><path d="M80,70 Q100,50 120,70 Q100,90 80,70 Z" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/><text x="100" y="130" text-anchor="middle" fill="#c9a96e" font-size="8" font-family="serif" letter-spacing="3" opacity="0.4">LUXMINIMA</text></svg></div>
         <div class="overlay"></div>
@@ -981,7 +981,7 @@ section {
       </div>
     </article>
     <!-- Project 2: NovaPay -->
-    <article class="project-card reveal" data-tags="fullstack frontend">
+    <article class="project-card" data-tags="fullstack frontend">
       <div class="project-img" style="background: linear-gradient(135deg, #0c0a2a, #1a0e4a);">
         <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="40" y="30" width="120" height="80" rx="8" fill="none" stroke="#6366f1" stroke-width="0.8" opacity="0.3"/><rect x="55" y="45" width="50" height="6" rx="3" fill="#6366f1" opacity="0.15"/><rect x="55" y="60" width="90" height="4" rx="2" fill="#a855f7" opacity="0.1"/><rect x="55" y="70" width="70" height="4" rx="2" fill="#a855f7" opacity="0.08"/><circle cx="140" cy="55" r="15" fill="none" stroke="#ec4899" stroke-width="0.5" opacity="0.2"/><text x="100" y="130" text-anchor="middle" fill="#6366f1" font-size="8" font-family="monospace" letter-spacing="2" opacity="0.4">NOVAPAY</text></svg></div>
         <div class="overlay"></div>
@@ -994,7 +994,7 @@ section {
       </div>
     </article>
     <!-- Project 3: Synthwave Studio -->
-    <article class="project-card reveal" data-tags="design frontend">
+    <article class="project-card" data-tags="design frontend">
       <div class="project-img" style="background: linear-gradient(135deg, #0d0221, #1a0a3e);">
         <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><line x1="20" y1="100" x2="180" y2="100" stroke="#ff2a6d" stroke-width="0.5" opacity="0.3"/><line x1="20" y1="110" x2="180" y2="110" stroke="#05d9e8" stroke-width="0.3" opacity="0.2"/><circle cx="100" cy="60" r="25" fill="none" stroke="#ff2a6d" stroke-width="0.8" opacity="0.3"/><path d="M75,60 Q100,40 125,60" fill="none" stroke="#f9c80e" stroke-width="0.5" opacity="0.3"/><text x="100" y="140" text-anchor="middle" fill="#05d9e8" font-size="7" font-family="monospace" letter-spacing="2" opacity="0.4">SYNTHWAVE</text></svg></div>
         <div class="overlay"></div>
@@ -1007,7 +1007,7 @@ section {
       </div>
     </article>
     <!-- Project 4: Ember Creative -->
-    <article class="project-card reveal" data-tags="design">
+    <article class="project-card" data-tags="design">
       <div class="project-img" style="background: linear-gradient(135deg, #2d241c, #4a3428);">
         <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="40" y="25" width="80" height="110" fill="none" stroke="#c44d2b" stroke-width="0.8" opacity="0.3"/><text x="80" y="85" text-anchor="middle" fill="#c44d2b" font-size="28" font-family="serif" opacity="0.2">E</text><rect x="140" y="40" width="30" height="80" fill="none" stroke="#e8a87c" stroke-width="0.5" opacity="0.2"/><text x="100" y="148" text-anchor="middle" fill="#c44d2b" font-size="7" font-family="sans-serif" letter-spacing="3" opacity="0.4">EMBER</text></svg></div>
         <div class="overlay"></div>
@@ -1292,21 +1292,25 @@ gsap.to('#orb1', { y: -200, scrollTrigger: { trigger: 'body', start: 'top top', 
 gsap.to('#orb2', { y: 200, x: 100, scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 } });
 gsap.to('#orb3', { scale: 1.5, opacity: 0.05, scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2 } });
 
-// Section reveals with stagger
+// Section reveals with stagger (skip .project-card — they have their own animation)
 document.querySelectorAll('section').forEach(section => {
-  const els = section.querySelectorAll('.reveal');
+  const els = section.querySelectorAll('.reveal:not(.project-card)');
   if (els.length === 0) return;
   gsap.from(els, {
     opacity: 0, y: 60, duration: 0.9, stagger: 0.15, ease: 'power3.out',
-    scrollTrigger: { trigger: section, start: 'top 80%', end: 'top 20%', toggleActions: 'play none none none' }
+    scrollTrigger: { trigger: section, start: 'top 85%', end: 'top 20%', toggleActions: 'play none none none' }
   });
 });
 
-// Project cards stagger
-gsap.from('.project-card', {
-  opacity: 0, y: 80, scale: 0.95, duration: 0.8, stagger: 0.12, ease: 'power3.out',
-  scrollTrigger: { trigger: '.projects-grid', start: 'top 80%' }
-});
+// Project cards stagger — use fromTo to avoid stale initial state
+gsap.fromTo('.project-card',
+  { opacity: 0, y: 80, scale: 0.95 },
+  {
+    opacity: 1, y: 0, scale: 1,
+    duration: 0.8, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.projects-grid', start: 'top 90%', toggleActions: 'play none none none' }
+  }
+);
 
 // Stats counter animation
 document.querySelectorAll('.stat-num').forEach(el => {
