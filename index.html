@@ -966,92 +966,57 @@ section {
     <h2 class="section-title" id="work-title">Featured Projects</h2>
     <p class="section-desc">A curated selection of recent work spanning web apps, mobile experiences, and creative experiments.</p>
   </div>
-  <!-- Filter Bar -->
-  <div class="filter-bar reveal" role="toolbar" aria-label="Filter projects by technology">
-    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-    <button class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
-    <button class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
-    <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
-    <button class="filter-btn" data-filter="ai" aria-pressed="false">AI / ML</button>
-    <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
-  </div>
   <div class="projects-grid">
-    <!-- Project 1 -->
-    <article class="project-card reveal" data-tags="fullstack frontend">
-      <div class="project-img" style="background: linear-gradient(135deg, #0c1a3a, #1e3a6e);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="40" cy="30" r="1.5" fill="#3b82f6" opacity="0.6"/><circle cx="80" cy="20" r="1" fill="#3b82f6" opacity="0.4"/><circle cx="150" cy="40" r="1.5" fill="#3b82f6" opacity="0.5"/><circle cx="120" cy="55" r="1" fill="#60a5fa" opacity="0.4"/><circle cx="170" cy="25" r="1" fill="#93c5fd" opacity="0.3"/><circle cx="100" cy="35" r="1.5" fill="#bfdbfe" opacity="0.5"/><path d="M100,30 L95,80 L88,85 L100,120 L112,85 L105,80 Z" fill="none" stroke="#3b82f6" stroke-width="1.5"/><circle cx="100" cy="70" r="8" fill="none" stroke="#60a5fa" stroke-width="1"/><circle cx="100" cy="70" r="3" fill="#3b82f6"/><path d="M75,110 L88,85" stroke="#3b82f6" stroke-width="1" opacity="0.5"/><path d="M125,110 L112,85" stroke="#3b82f6" stroke-width="1" opacity="0.5"/><ellipse cx="100" cy="130" rx="20" ry="5" fill="#3b82f6" opacity="0.1"/></svg></div>
-        <div class="overlay"></div>
-      </div>
-      <div class="project-info">
-        <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span></div>
-        <h3>Nebula Dashboard</h3>
-        <p>Real-time analytics platform with live data visualization, team collaboration workspaces, and AI-powered insights for SaaS teams.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-    <!-- Project 2 -->
-    <article class="project-card reveal" data-tags="mobile">
-      <div class="project-img" style="background: linear-gradient(135deg, #0a2e1f, #134e2e);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="80" r="50" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.2"/><circle cx="100" cy="80" r="35" fill="none" stroke="#22c55e" stroke-width="0.8" opacity="0.15"/><path d="M100,30 Q130,50 120,80 Q115,95 100,100 Q85,95 80,80 Q70,50 100,30 Z" fill="none" stroke="#22c55e" stroke-width="1.5"/><path d="M100,50 L80,75" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.6"/><path d="M100,70 L120,80" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.6"/><path d="M100,80 L85,90" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.4"/><circle cx="60" cy="50" r="1" fill="#22c55e" opacity="0.4"/><circle cx="140" cy="45" r="1.5" fill="#4ade80" opacity="0.5"/><circle cx="50" cy="90" r="1" fill="#4ade80" opacity="0.3"/></svg></div>
-        <div class="overlay"></div>
-      </div>
-      <div class="project-info">
-        <div class="project-tags"><span>React Native</span><span>Firebase</span><span>Node.js</span></div>
-        <h3>EcoTrack</h3>
-        <p>Mobile app helping users reduce their carbon footprint through daily challenges, gamified streaks, and community leaderboards.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-    <!-- Project 3 -->
+    <!-- Project 1: LuxMinima -->
     <article class="project-card reveal" data-tags="frontend design">
-      <div class="project-img" style="background: linear-gradient(135deg, #1a0d2a, #2e1a4a);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><path d="M40,100 L40,45 L120,35 L120,90" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="40" cy="100" r="12" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="120" cy="90" r="12" fill="none" stroke="#a78bfa" stroke-width="2"/><path d="M52,45 Q80,55 120,35" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="55" cy="40" r="2" fill="#c4b5fd" opacity="0.5"/><circle cx="70" cy="30" r="1.5" fill="#c4b5fd" opacity="0.4"/><circle cx="85" cy="25" r="1" fill="#c4b5fd" opacity="0.3"/><path d="M140,50 Q150,40 160,50 Q170,60 160,70" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0.4"/></svg></div>
+      <div class="project-img" style="background: linear-gradient(135deg, #1a1812, #2a2418);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="70" r="40" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.3"/><circle cx="100" cy="70" r="25" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.2"/><path d="M80,70 Q100,50 120,70 Q100,90 80,70 Z" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/><text x="100" y="130" text-anchor="middle" fill="#c9a96e" font-size="8" font-family="serif" letter-spacing="3" opacity="0.4">LUXMINIMA</text></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>Vue 3</span><span>Web Audio API</span><span>Canvas</span></div>
-        <h3>SoundScape</h3>
-        <p>Collaborative music creation tool with real-time mixing, visual effects processing, and browser-based DAW capabilities.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <div class="project-tags"><span>Minimalist</span><span>Restaurant</span><span>Dark Theme</span></div>
+        <h3>LuxMinima</h3>
+        <p>Luxury fine dining restaurant website with minimalist dark theme, warm gold accents, elegant serif typography, and reservation system.</p>
+        <a href="https://chikaladepepe.github.io/luxminima/" target="_blank" rel="noopener noreferrer" class="project-link">Live Site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <!-- Project 4 -->
-    <article class="project-card reveal" data-tags="ai fullstack">
-      <div class="project-img" style="background: linear-gradient(135deg, #0c1a3a, #0e3a6e);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="70" y="45" width="60" height="50" rx="12" fill="none" stroke="#06b6d4" stroke-width="2"/><circle cx="88" cy="68" r="6" fill="none" stroke="#06b6d4" stroke-width="1.5"/><circle cx="88" cy="68" r="2.5" fill="#06b6d4"/><circle cx="112" cy="68" r="6" fill="none" stroke="#06b6d4" stroke-width="1.5"/><circle cx="112" cy="68" r="2.5" fill="#06b6d4"/><path d="M90,82 Q100,88 110,82" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/><line x1="100" y1="45" x2="100" y2="32" stroke="#06b6d4" stroke-width="2"/><circle cx="100" cy="30" r="3" fill="#0891b2"/><line x1="60" y1="70" x2="70" y2="70" stroke="#06b6d4" stroke-width="2"/><line x1="130" y1="70" x2="140" y2="70" stroke="#06b6d4" stroke-width="2"/><rect x="82" y="95" width="36" height="25" rx="5" fill="none" stroke="#06b6d4" stroke-width="1.5"/><line x1="90" y1="103" x2="110" y2="103" stroke="#06b6d4" stroke-width="1" opacity="0.5"/><line x1="90" y1="108" x2="105" y2="108" stroke="#06b6d4" stroke-width="1" opacity="0.5"/></svg></div>
+    <!-- Project 2: NovaPay -->
+    <article class="project-card reveal" data-tags="fullstack frontend">
+      <div class="project-img" style="background: linear-gradient(135deg, #0c0a2a, #1a0e4a);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="40" y="30" width="120" height="80" rx="8" fill="none" stroke="#6366f1" stroke-width="0.8" opacity="0.3"/><rect x="55" y="45" width="50" height="6" rx="3" fill="#6366f1" opacity="0.15"/><rect x="55" y="60" width="90" height="4" rx="2" fill="#a855f7" opacity="0.1"/><rect x="55" y="70" width="70" height="4" rx="2" fill="#a855f7" opacity="0.08"/><circle cx="140" cy="55" r="15" fill="none" stroke="#ec4899" stroke-width="0.5" opacity="0.2"/><text x="100" y="130" text-anchor="middle" fill="#6366f1" font-size="8" font-family="monospace" letter-spacing="2" opacity="0.4">NOVAPAY</text></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>Python</span><span>GPT-4</span><span>FastAPI</span></div>
-        <h3>ChatForge</h3>
-        <p>AI-powered customer support platform with custom knowledge base training, sentiment analysis, and real-time multi-language chat.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <div class="project-tags"><span>Glassmorphism</span><span>SaaS</span><span>Fintech</span></div>
+        <h3>NovaPay</h3>
+        <p>Modern SaaS fintech landing page with glassmorphism design, gradient accents, revenue dashboard mock, and tiered pricing.</p>
+        <a href="https://chikaladepepe.github.io/novapay/" target="_blank" rel="noopener noreferrer" class="project-link">Live Site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <!-- Project 5 -->
+    <!-- Project 3: Synthwave Studio -->
     <article class="project-card reveal" data-tags="design frontend">
-      <div class="project-img" style="background: linear-gradient(135deg, #1a1a0d, #2e2e1a);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="50" y="30" width="100" height="70" rx="8" fill="none" stroke="#eab308" stroke-width="1.5"/><line x1="50" y1="50" x2="150" y2="50" stroke="#eab308" stroke-width="0.8" opacity="0.3"/><circle cx="60" cy="40" r="3" fill="#facc15" opacity="0.6"/><circle cx="70" cy="40" r="3" fill="#22c55e" opacity="0.6"/><circle cx="80" cy="40" r="3" fill="#ef4444" opacity="0.6"/><rect x="60" y="60" width="30" height="25" rx="3" fill="none" stroke="#eab308" stroke-width="1" opacity="0.5"/><rect x="100" y="60" width="40" height="10" rx="2" fill="#eab308" opacity="0.15"/><rect x="100" y="75" width="35" height="8" rx="2" fill="#eab308" opacity="0.1"/><rect x="100" y="88" width="40" height="5" rx="2" fill="#eab308" opacity="0.08"/><circle cx="30" cy="50" r="1" fill="#facc15" opacity="0.3"/><circle cx="170" cy="80" r="1.5" fill="#eab308" opacity="0.4"/></svg></div>
+      <div class="project-img" style="background: linear-gradient(135deg, #0d0221, #1a0a3e);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><line x1="20" y1="100" x2="180" y2="100" stroke="#ff2a6d" stroke-width="0.5" opacity="0.3"/><line x1="20" y1="110" x2="180" y2="110" stroke="#05d9e8" stroke-width="0.3" opacity="0.2"/><circle cx="100" cy="60" r="25" fill="none" stroke="#ff2a6d" stroke-width="0.8" opacity="0.3"/><path d="M75,60 Q100,40 125,60" fill="none" stroke="#f9c80e" stroke-width="0.5" opacity="0.3"/><text x="100" y="140" text-anchor="middle" fill="#05d9e8" font-size="7" font-family="monospace" letter-spacing="2" opacity="0.4">SYNTHWAVE</text></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>Figma</span><span>React</span><span>Tailwind</span></div>
-        <h3>PixelCraft UI</h3>
-        <p>Open-source component library and design system with 60+ accessible components, dark mode, and Figma design tokens.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <div class="project-tags"><span>Retro</span><span>Cyberpunk</span><span>Neon</span></div>
+        <h3>Synthwave Studio</h3>
+        <p>Retro-futuristic portfolio with neon cyberpunk aesthetic, grid backgrounds, scanline effects, and monospace typography.</p>
+        <a href="https://chikaladepepe.github.io/synthwave-studio/" target="_blank" rel="noopener noreferrer" class="project-link">Live Site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
-    <!-- Project 6 -->
-    <article class="project-card reveal" data-tags="ai mobile">
-      <div class="project-img" style="background: linear-gradient(135deg, #1a0a0a, #3a1515);">
-        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><circle cx="100" cy="70" r="35" fill="none" stroke="#f43f5e" stroke-width="1.5"/><circle cx="100" cy="70" r="25" fill="none" stroke="#fb7185" stroke-width="1" opacity="0.5"/><circle cx="100" cy="70" r="15" fill="none" stroke="#f43f5e" stroke-width="0.8" opacity="0.3"/><circle cx="100" cy="70" r="5" fill="#f43f5e" opacity="0.6"/><path d="M100,35 L100,25 M135,70 L145,70 M100,105 L100,115 M65,70 L55,70" stroke="#f43f5e" stroke-width="1" opacity="0.3"/><path d="M125,45 L132,38 M125,95 L132,102 M75,45 L68,38 M75,95 L68,102" stroke="#f43f5e" stroke-width="0.8" opacity="0.2"/><circle cx="50" cy="40" r="1" fill="#fb7185" opacity="0.4"/><circle cx="150" cy="45" r="1.5" fill="#f43f5e" opacity="0.3"/></svg></div>
+    <!-- Project 4: Ember Creative -->
+    <article class="project-card reveal" data-tags="design">
+      <div class="project-img" style="background: linear-gradient(135deg, #2d241c, #4a3428);">
+        <div class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 200 160" width="200" height="160"><rect x="40" y="25" width="80" height="110" fill="none" stroke="#c44d2b" stroke-width="0.8" opacity="0.3"/><text x="80" y="85" text-anchor="middle" fill="#c44d2b" font-size="28" font-family="serif" opacity="0.2">E</text><rect x="140" y="40" width="30" height="80" fill="none" stroke="#e8a87c" stroke-width="0.5" opacity="0.2"/><text x="100" y="148" text-anchor="middle" fill="#c44d2b" font-size="7" font-family="sans-serif" letter-spacing="3" opacity="0.4">EMBER</text></svg></div>
         <div class="overlay"></div>
       </div>
       <div class="project-info">
-        <div class="project-tags"><span>TensorFlow</span><span>React Native</span><span>Python</span></div>
-        <h3>VisionLens</h3>
-        <p>AR-powered mobile app that identifies objects in real-time, provides contextual information, and translates text in 40+ languages.</p>
-        <a href="https://github.com/Chikaladepepe" target="_blank" rel="noopener noreferrer" class="project-link">View Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <div class="project-tags"><span>Editorial</span><span>Agency</span><span>Warm Tones</span></div>
+        <h3>EMBER Creative</h3>
+        <p>Bold editorial creative agency with warm earth tones, Instrument Serif typography, magazine-style layout, and case studies.</p>
+        <a href="https://chikaladepepe.github.io/ember-creative/" target="_blank" rel="noopener noreferrer" class="project-link">Live Site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
   </div>
